@@ -21,6 +21,7 @@ The application will be available at `http://localhost:8000`
 - `GET /` - Root endpoint with a welcome message
 - `GET /greet` - Default greeting endpoint
 - `GET /greet/{name}` - Personalized greeting for a specific user
+- `GET /date` - Returns the current date and time
 
 ## API Documentation
 
