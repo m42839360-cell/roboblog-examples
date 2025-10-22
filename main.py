@@ -32,3 +32,16 @@ def get_current_date():
         "datetime": current_datetime.isoformat(),
         "timestamp": current_datetime.timestamp()
     }
+
+
+@app.get("/time")
+def get_current_time():
+    """Return the current time."""
+    current_datetime = datetime.now()
+    return {
+        "time": current_datetime.strftime("%H:%M:%S"),
+        "time_12h": current_datetime.strftime("%I:%M:%S %p"),
+        "hour": current_datetime.hour,
+        "minute": current_datetime.minute,
+        "second": current_datetime.second
+    }
