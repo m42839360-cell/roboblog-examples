@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from datetime import datetime
 
 app = FastAPI()
 
@@ -19,3 +20,15 @@ def greet_user(name: str):
 def greet_default():
     """Default greeting endpoint."""
     return {"message": "Hello, User! How can I help you today?"}
+
+
+@app.get("/date")
+def get_current_date():
+    """Return the current date and time."""
+    current_datetime = datetime.now()
+    return {
+        "date": current_datetime.strftime("%Y-%m-%d"),
+        "time": current_datetime.strftime("%H:%M:%S"),
+        "datetime": current_datetime.isoformat(),
+        "timestamp": current_datetime.timestamp()
+    }
